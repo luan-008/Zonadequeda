@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const mercadopago = require('mercadopago');
@@ -8,7 +9,8 @@ app.use(express.json());
 
 // 🔴 COLOQUE SEU ACCESS TOKEN ABAIXO NO LUGAR CERTO!
 mercadopago.configure({
-  access_token: "APP_USR-1522454624394013-122816-2b262758b71c9ad0399c015813c34a41-3972722172"
+  access_token: process.env.MERCADOPAGO_ACCESS_TOKEN
+
 });
 
 let pagamentos = [];
